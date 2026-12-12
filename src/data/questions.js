@@ -1,4 +1,5 @@
 import { BASICO } from './basico.js';
+import { INTERMEDIO } from './intermedio.js';
 
-/** Full multiple-choice bank. Intermedio and Avanzado are added in steps 18–19. */
-export const QUESTIONS = [...BASICO];
+/** Full multiple-choice bank. Avanzado is added in step 19. */
+export const QUESTIONS = [...BASICO, ...INTERMEDIO];
