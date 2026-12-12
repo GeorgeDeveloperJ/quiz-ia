@@ -72,7 +72,7 @@
 
 ## Fase 3 — Interfaz
 
-### [ ] 11. Router, layout y E2E base
+### [x] 11. Router, layout y E2E base
 - Hacer: enrutado por hash, layout común, guardas (nivel bloqueado → inicio). Añadir Playwright con un test de humo.
 - Hecho cuando: las rutas cargan; `#/examen/avanzado` con progreso nuevo redirige al inicio.
 - Probar: `npm run test:e2e` (humo + guarda).

@@ -21,7 +21,12 @@ npm run build                       # production build to dist/
 npm test                            # Vitest, single run
 npx vitest run src/core/grading.test.js   # single test file
 npx vitest run -t "unlocks Intermedio"    # single test by name
+npm run test:e2e                    # Playwright (starts the dev server on :5174)
+npx playwright test e2e/guards.spec.js    # single E2E file
+npm run verify:questions            # run every question snippet with Node, print real output
 ```
+
+E2E tests live in `e2e/`. Locally Playwright uses the system Chromium (`/usr/bin/chromium-browser`, or `PW_CHROMIUM_PATH`); CI installs its own.
 
 ## Architecture
 
