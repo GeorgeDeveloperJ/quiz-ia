@@ -6,6 +6,7 @@ import {
   applyPracticeAnswer,
   applyExamResult,
   PRACTICE_POINTS,
+  levelStatus,
 } from './progress.js';
 
 describe('createInitialProgress', () => {
@@ -124,5 +125,18 @@ describe('applyExamResult', () => {
     const p = createInitialProgress();
     applyExamResult(p, 'basico', 100);
     expect(p).toEqual(createInitialProgress());
+  });
+});
+
+describe('levelStatus', () => {
+  it('is bloqueado, disponible or aprobado', () => {
+    const fresh = createInitialProgress();
+    expect(levelStatus(fresh, 'basico')).toBe('disponible');
+    expect(levelStatus(fresh, 'intermedio')).toBe('bloqueado');
+    const failed = applyExamResult(fresh, 'basico', 50).progress;
+    expect(levelStatus(failed, 'basico')).toBe('disponible');
+    const passed = applyExamResult(fresh, 'basico', 75).progress;
+    expect(levelStatus(passed, 'basico')).toBe('aprobado');
+    expect(levelStatus(passed, 'intermedio')).toBe('disponible');
   });
 });

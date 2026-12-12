@@ -96,3 +96,160 @@ h1 {
 .muted {
   color: var(--muted);
 }
+
+.lead {
+  color: var(--muted);
+  margin: -0.25rem 0 1.25rem;
+  max-width: 60ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--muted);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1305;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  border-color: var(--accent);
+}
+
+.btn-disabled,
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stats {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  min-width: 8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.stat-value {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: rgb(242 179 61 / 0.08);
+}
+
+.levels {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.level-card {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.level-card.is-disponible {
+  border-left-color: var(--accent);
+}
+
+.level-card.is-aprobado {
+  border-left-color: var(--ok);
+}
+
+.level-card.is-bloqueado {
+  opacity: 0.7;
+}
+
+.level-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.level-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.level-index {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.badge {
+  margin-left: auto;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.badge-disponible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.badge-aprobado {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.level-meta,
+.level-hint {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.level-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
