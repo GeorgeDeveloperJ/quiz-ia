@@ -14,15 +14,18 @@ const LEVEL_ROUTES = { nivel: 'practice', examen: 'exam' };
 /** '#/examen/basico' → { name: 'exam', params: { nivel: 'basico' } } */
 export function parseRoute(hash) {
   const path = hash.replace(/^#\/?/, '').replace(/\/$/, '');
-  if (path in STATIC) return { name: STATIC[path], params: {} };
+  if (Object.hasOwn(STATIC, path)) return { name: STATIC[path], params: {} };
   const parts = path.split('/');
-  if (parts.length === 2 && parts[0] in LEVEL_ROUTES) {
+  if (parts.length === 2 && Object.hasOwn(LEVEL_ROUTES, parts[0])) {
     return { name: LEVEL_ROUTES[parts[0]], params: { nivel: parts[1] } };
   }
   return { name: 'notFound', params: {} };
 }
 
-/** Locked or unknown levels and unknown paths go home, even if typed in the URL. */
+/**
+ * Locked or unknown levels and unknown paths go home, even if typed in the URL.
+ * The app then replaces the hash with '#/' (no extra history entry).
+ */
 export function guardRoute(route, progress) {
   const home = { name: 'home', params: {}, redirect: true };
   if (route.name === 'notFound') return home;

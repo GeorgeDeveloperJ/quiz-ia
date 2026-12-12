@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parseRoute, guardRoute } from './router.js';
-import { createInitialProgress } from '../core/progress.js';
-import { applyExamResult } from '../core/progress.js';
+import { createInitialProgress, applyExamResult } from '../core/progress.js';
 
 describe('parseRoute', () => {
   it.each([
@@ -23,6 +22,12 @@ describe('parseRoute', () => {
     expect(parseRoute('#/nada').name).toBe('notFound');
     expect(parseRoute('#/nivel').name).toBe('notFound');
     expect(parseRoute('#/nivel/basico/extra').name).toBe('notFound');
+  });
+
+  it('does not match inherited object keys', () => {
+    for (const hash of ['#/constructor', '#/toString', '#/__proto__', '#/constructor/x', '#/hasOwnProperty/basico']) {
+      expect(parseRoute(hash).name, hash).toBe('notFound');
+    }
   });
 });
 
