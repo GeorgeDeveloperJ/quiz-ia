@@ -11,7 +11,7 @@
 
 ## Fase 0 — Base del proyecto
 
-### [ ] 0. Repositorio y documentos
+### [x] 0. Repositorio y documentos
 - Hacer: `git init`, primer commit en `main` con `SPECS.md`, `CLAUDE.md`, `PLAN.md`. Crear repo en GitHub, subir, activar protección de `main` (exigir PR).
 - Hecho cuando: el repo existe en GitHub, el historial muestra los documentos antes que cualquier código, y un push directo a `main` es rechazado.
 - Probar: `git log --oneline` muestra solo el commit de docs; intentar `git push origin main` con un cambio de prueba falla.

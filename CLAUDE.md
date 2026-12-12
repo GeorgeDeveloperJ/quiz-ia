@@ -12,15 +12,15 @@ The methodology is part of the grade, so the git history must show the spec and 
 
 ## Commands
 
-The project is not scaffolded yet. These are the intended commands for the planned stack (Vite + Vitest + Playwright). Update this section once `package.json` exists.
+Node 22. Unit tests sit next to the code they test (`src/**/*.test.js`).
 
 ```bash
+npm install                         # first time
 npm run dev                         # Vite dev server
 npm run build                       # production build to dist/
-npm test                            # Vitest (unit)
+npm test                            # Vitest, single run
 npx vitest run src/core/grading.test.js   # single test file
 npx vitest run -t "unlocks Intermedio"    # single test by name
-npm run test:e2e                    # Playwright (run with --trace off unless debugging)
 ```
 
 ## Architecture
