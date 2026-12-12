@@ -38,7 +38,7 @@
 - Hecho cuando: tests cubren cada regla con bancos válidos e inválidos.
 - Probar: `npx vitest run src/core/validateBank.test.js`.
 
-### [ ] 5. Barajado con semilla
+### [x] 5. Barajado con semilla
 - Hacer: `shuffle(arr, rng)` y `pickN(arr, n, rng)` con RNG inyectable; barajado de opciones que conserva el índice correcto.
 - Hecho cuando: con la misma semilla el resultado es idéntico; no muta la entrada; la correcta se sigue identificando tras barajar.
 - Probar: `npx vitest run src/core/shuffle.test.js`.
