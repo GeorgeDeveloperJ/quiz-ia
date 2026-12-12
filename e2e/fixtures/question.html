@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fixture: pregunta</title>
+  </head>
+  <body>
+    <!-- Dev-server-only page used by e2e/question.spec.js; not part of the build. -->
+    <main class="view" id="view"></main>
+    <script type="module">
+      import '/src/style.css';
+      import { questionView, optionKeys } from '/src/ui/components/question.js';
+      import { QUESTIONS } from '/src/data/questions.js';
+
+      const question = QUESTIONS.find((q) => q.id === new URLSearchParams(location.search).get('id')) ?? QUESTIONS[0];
+      const view = document.querySelector('#view');
+      let selected = null;
+      const params = new URLSearchParams(location.search);
+      const reveal = params.has('reveal');
+      function render() {
+        view.replaceChildren(questionView(question, { selected, reveal, onSelect, number: 1, total: 10 }));
+      }
+      function onSelect(i) {
+        selected = i;
+        window.lastSelected = i;
+        render();
+      }
+      optionKeys(onSelect);
+      render();
+    </script>
+  </body>
+</html>

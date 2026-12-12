@@ -82,7 +82,7 @@
 - Hecho cuando: refleja el estado guardado al recargar.
 - Probar: E2E con progreso precargado en `localStorage`.
 
-### [ ] 13. Componente de pregunta + resaltado
+### [x] 13. Componente de pregunta + resaltado
 - Hacer: añadir librería de resaltado (aprobación en PR); componente que muestra enunciado, código y 4 opciones; teclas `1`–`4`.
 - Hecho cuando: el código se ve resaltado; teclado y clic eligen opción.
 - Probar: abrir en dev en móvil y escritorio; test E2E de teclado.
