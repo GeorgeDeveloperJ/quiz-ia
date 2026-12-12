@@ -463,3 +463,105 @@ h1 {
 .summary h2 {
   margin-top: 0;
 }
+
+/* Exam */
+.exam-head {
+  align-items: center;
+}
+
+.timer {
+  font: 700 1.4rem/1 var(--mono);
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.is-low {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.exam-rules {
+  color: var(--muted);
+  padding-left: 1.2rem;
+}
+
+.exam-rules li {
+  margin-bottom: 0.3rem;
+}
+
+.exam-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+}
+
+.grid-cell {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 0.95rem var(--mono);
+  cursor: pointer;
+}
+
+.grid-cell.is-answered {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.grid-cell.is-current {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.exam-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.exam-count {
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+
+.exam-abandon {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--bad);
+}
+
+@media (max-width: 420px) {
+  .exam-grid {
+    gap: 0.3rem;
+  }
+
+  .grid-cell {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
