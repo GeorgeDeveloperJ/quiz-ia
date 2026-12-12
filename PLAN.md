@@ -92,7 +92,7 @@
 - Hecho cuando: acertar suma +10 una sola vez por pregunta.
 - Probar: E2E: acertar la misma pregunta dos veces → puntos solo suben una vez.
 
-### [ ] 15. Pantalla de examen
+### [x] 15. Pantalla de examen
 - Hacer: temporizador visible, cuadrícula, Anterior/Siguiente, cambiar respuestas, confirmación al entregar con vacías, entrega automática, reanudar tras recargar, abandonar = entregar.
 - Hecho cuando: recargar no reinicia el reloj; al llegar a 0 se entrega solo.
 - Probar: E2E con reloj controlado (`page.clock`): recarga a mitad y expiración.
