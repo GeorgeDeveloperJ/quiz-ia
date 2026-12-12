@@ -3,6 +3,7 @@ import { paths } from '../router.js';
 import { LEVELS, getLevel } from '../../core/levels.js';
 import { levelStatus } from '../../core/progress.js';
 import { PASS_MARK } from '../../core/grading.js';
+import { EXAM_SIZE } from '../../core/exam.js';
 
 const STATUS_LABEL = {
   bloqueado: '🔒 Bloqueado',
@@ -38,7 +39,7 @@ function levelCard(progress, level, index) {
       { class: 'level-meta' },
       best == null ? 'Sin intentos' : `Mejor nota: ${best}`,
       ' · ',
-      `Examen: 8 preguntas, ${level.minutosExamen} min, aprueba con ${PASS_MARK}`,
+      `Examen: ${EXAM_SIZE} preguntas, ${level.minutosExamen} min, aprueba con ${PASS_MARK}`,
     ),
     locked && previous
       ? h('p', { class: 'level-hint' }, `Aprueba el examen de ${previous.nombre} para desbloquearlo.`)
