@@ -26,14 +26,14 @@
 - Hecho cuando: el PR de este paso muestra el check en verde.
 - Probar: un commit con un test roto en una rama temporal pone el check en rojo (luego se revierte).
 
-### [ ] 3. Despliegue a GitHub Pages
+### [x] 3. Despliegue a GitHub Pages
 - Hacer: Action de despliegue al fusionar en `main`; `base` de Vite = ruta del repo.
 - Hecho cuando: la página placeholder abre en la URL pública sin errores en consola.
 - Probar: abrir la URL tras el merge; revisar consola del navegador.
 
 ## Fase 1 — Lógica pura (`src/core`, sin DOM, con TDD)
 
-### [ ] 4. Esquema y validador del banco de preguntas
+### [x] 4. Esquema y validador del banco de preguntas
 - Hacer: `validateBank()` (ids únicos, 4 opciones, `correcta` 0–3, explicación, tipo válido, opciones sin referencias cruzadas tipo "A y B"/"ninguna de las anteriores", 10 por nivel) y lo mismo para el banco V/F.
 - Hecho cuando: tests cubren cada regla con bancos válidos e inválidos.
 - Probar: `npx vitest run src/core/validateBank.test.js`.
