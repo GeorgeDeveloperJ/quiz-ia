@@ -97,7 +97,7 @@
 - Hecho cuando: recargar no reinicia el reloj; al llegar a 0 se entrega solo.
 - Probar: E2E con reloj controlado (`page.clock`): recarga a mitad y expiración.
 
-### [ ] 16. Pantalla de resultado
+### [x] 16. Pantalla de resultado
 - Hacer: nota, aprobado/suspenso, tiempo usado, revisión con explicaciones, aviso de desbloqueo.
 - Hecho cuando: aprobar Básico muestra el aviso e Intermedio aparece desbloqueado en inicio.
 - Probar: E2E del flujo completo Básico → Intermedio desbloqueado.

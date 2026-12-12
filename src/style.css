@@ -565,3 +565,70 @@ h1 {
     height: 2.1rem;
   }
 }
+
+/* Result */
+.result-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.result-card.is-ok {
+  border-left-color: var(--ok);
+}
+
+.result-card.is-bad {
+  border-left-color: var(--bad);
+}
+
+.result-nota {
+  font: 700 3rem/1 var(--mono);
+}
+
+.is-ok .result-nota,
+.is-ok .result-verdict {
+  color: var(--ok);
+}
+
+.is-bad .result-nota,
+.is-bad .result-verdict {
+  color: var(--bad);
+}
+
+.result-info p {
+  margin: 0.2rem 0;
+}
+
+.result-verdict {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.notice.is-unlock {
+  border-color: var(--ok);
+  background: rgb(76 195 138 / 0.08);
+}
+
+.review-title {
+  margin-top: 2rem;
+}
+
+.review {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2rem;
+}
+
+.review-item {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
