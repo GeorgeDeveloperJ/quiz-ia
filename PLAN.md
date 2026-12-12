@@ -16,12 +16,12 @@
 - Hecho cuando: el repo existe en GitHub, el historial muestra los documentos antes que cualquier código, y un push directo a `main` es rechazado.
 - Probar: `git log --oneline` muestra solo el commit de docs; intentar `git push origin main` con un cambio de prueba falla.
 
-### [ ] 1. Esqueleto Vite + Vitest
+### [x] 1. Esqueleto Vite + Vitest
 - Hacer: proyecto Vite vanilla, carpetas `src/data`, `src/core`, `src/storage`, `src/ui`; Vitest con un test trivial. Actualizar comandos en `CLAUDE.md`.
 - Hecho cuando: `npm run dev` abre una página "Quiz IA", `npm run build` genera `dist/`, `npm test` pasa.
 - Probar: los tres comandos sin errores.
 
-### [ ] 2. CI en Pull Requests
+### [x] 2. CI en Pull Requests
 - Hacer: GitHub Action que ejecuta `npm ci`, `npm test` y `npm run build` en cada PR.
 - Hecho cuando: el PR de este paso muestra el check en verde.
 - Probar: un commit con un test roto en una rama temporal pone el check en rojo (luego se revierte).
