@@ -87,7 +87,7 @@
 - Hecho cuando: el código se ve resaltado; teclado y clic eligen opción.
 - Probar: abrir en dev en móvil y escritorio; test E2E de teclado.
 
-### [ ] 14. Pantalla de práctica
+### [x] 14. Pantalla de práctica
 - Hacer: 10 preguntas en secuencia, feedback + explicación tras responder, puntos de primera vez.
 - Hecho cuando: acertar suma +10 una sola vez por pregunta.
 - Probar: E2E: acertar la misma pregunta dos veces → puntos solo suben una vez.

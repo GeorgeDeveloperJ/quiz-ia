@@ -47,6 +47,8 @@ export function questionView(question, { selected = null, reveal = false, onSele
         },
         h('kbd', { class: 'option-key' }, String(i + 1)),
         h('span', { class: 'option-text' }, text),
+        state === 'is-correct' ? h('span', { class: 'option-mark', 'aria-label': 'correcta' }, '✓') : null,
+        state === 'is-wrong' ? h('span', { class: 'option-mark', 'aria-label': 'incorrecta' }, '✗') : null,
       ),
     );
   });
