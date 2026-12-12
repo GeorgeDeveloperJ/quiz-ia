@@ -24,7 +24,14 @@ export function createApp({ root, storage, bank, now = () => Date.now(), rng = M
     ),
     puntos,
   );
-  root.replaceChildren(header, view);
+  const storageWarning = storage.available
+    ? null
+    : h(
+        'p',
+        { class: 'storage-warning', role: 'status', 'data-testid': 'aviso-almacenamiento' },
+        'Este navegador no permite guardar datos: tu progreso solo dura mientras la pestaña esté abierta.',
+      );
+  root.replaceChildren(...[header, storageWarning, view].filter(Boolean));
 
   let cleanup = null;
 

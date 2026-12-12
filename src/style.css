@@ -632,3 +632,76 @@ h1 {
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--border);
 }
+
+/* Progress */
+.progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.progress-table th,
+.progress-table td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-table thead th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.danger-zone {
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgb(239 100 97 / 0.4);
+  border-radius: var(--radius);
+}
+
+.danger-zone h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.btn-danger {
+  border-color: var(--bad);
+  color: var(--bad);
+  background: transparent;
+}
+
+.btn-danger:hover {
+  background: rgb(239 100 97 / 0.12);
+  border-color: var(--bad);
+}
+
+.storage-warning {
+  margin: 0;
+  padding: 0.6rem 1.25rem;
+  background: rgb(239 100 97 / 0.12);
+  border-bottom: 1px solid var(--bad);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .stats {
+    flex-wrap: wrap;
+  }
+
+  .progress-table th,
+  .progress-table td {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
