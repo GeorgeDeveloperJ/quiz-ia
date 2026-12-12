@@ -102,7 +102,7 @@
 - Hecho cuando: aprobar Básico muestra el aviso e Intermedio aparece desbloqueado en inicio.
 - Probar: E2E del flujo completo Básico → Intermedio desbloqueado.
 
-### [ ] 17. Pantalla de progreso
+### [x] 17. Pantalla de progreso
 - Hacer: puntos, notas por nivel, récords, "Reiniciar progreso" con confirmación; aviso si el almacenamiento no está disponible.
 - Hecho cuando: reiniciar vuelve todo al estado inicial.
 - Probar: E2E de reinicio.

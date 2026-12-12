@@ -3,6 +3,7 @@ import { renderHome } from './home.js';
 import { renderPractice } from './practice.js';
 import { renderExam } from './exam.js';
 import { renderResult } from './result.js';
+import { renderProgress } from './progress.js';
 
 // Placeholder screens; each one is replaced by its own module in later steps.
 const placeholder = (title) => (view) => {
@@ -17,5 +18,5 @@ export const screens = {
   games: placeholder('Juegos'),
   timeAttack: placeholder('Contrarreloj'),
   trueFalse: placeholder('Verdadero o Falso'),
-  progress: placeholder('Progreso'),
+  progress: renderProgress,
 };
