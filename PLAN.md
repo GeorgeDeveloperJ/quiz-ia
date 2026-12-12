@@ -53,7 +53,7 @@
 - Hecho cuando: aprobar Básico desbloquea Intermedio; suspender no; un nivel nunca se vuelve a bloquear; repetir examen solo suma mejoras; repetir práctica no suma.
 - Probar: `npx vitest run src/core/progress.test.js`.
 
-### [ ] 8. Sesión de examen y temporizador
+### [x] 8. Sesión de examen y temporizador
 - Hacer: `startExam(nivel, now, rng)` (8 preguntas, `deadline` guardado), `answer`, `remaining(now)`, `isExpired(now)`, `submit()`; solo un examen activo.
 - Hecho cuando: con reloj falso, el tiempo restante se calcula desde `deadline`; al expirar, las no respondidas cuentan como fallo; reanudar una sesión serializada da el mismo estado.
 - Probar: `npx vitest run src/core/exam.test.js`.
