@@ -65,7 +65,7 @@
 
 ## Fase 2 — Contenido Básico (para que la UI tenga datos)
 
-### [ ] 10. 10 preguntas Básico
+### [x] 10. 10 preguntas Básico
 - Hacer: preguntas de análisis (predecir salida, encontrar error, completar, comparar), con explicación.
 - Hecho cuando: el validador pasa y cada respuesta se comprobó ejecutando el fragmento (`node`), con la salida pegada en el PR.
 - Probar: `npm test`; revisión humana de redacción y dificultad.

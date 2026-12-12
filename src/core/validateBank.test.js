@@ -122,6 +122,12 @@ describe('validateBank', () => {
     expect(validateBank(bank).join('\n')).toMatch(/avanzado.*9.*10/);
     expect(validateBank(fullBank(2), { perLevel: 2 })).toEqual([]);
   });
+
+  it('can check the count for only some levels (while content is being written)', () => {
+    const basicoOnly = fullBank().filter((q) => q.nivel === 'basico');
+    expect(validateBank(basicoOnly, { levels: ['basico'] })).toEqual([]);
+    expect(validateBank(basicoOnly).join('\n')).toMatch(/intermedio/);
+  });
 });
 
 function statement(overrides = {}) {

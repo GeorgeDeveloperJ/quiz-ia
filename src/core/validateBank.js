@@ -38,7 +38,7 @@ function checkCode(item, where, errors) {
  * Validates the multiple-choice question bank.
  * Returns a list of error messages; an empty list means the bank is valid.
  */
-export function validateBank(questions, { perLevel = 10 } = {}) {
+export function validateBank(questions, { perLevel = 10, levels = LEVEL_IDS } = {}) {
   const errors = [];
   checkIds(questions, 'pregunta', errors);
 
@@ -66,7 +66,7 @@ export function validateBank(questions, { perLevel = 10 } = {}) {
       errors.push(`${where}: correcta debe ser un entero de 0 a 3`);
   });
 
-  for (const nivel of LEVEL_IDS) {
+  for (const nivel of levels) {
     const count = questions.filter((q) => q.nivel === nivel).length;
     if (count !== perLevel)
       errors.push(`nivel ${nivel}: ${count} preguntas, se esperaban ${perLevel}`);
