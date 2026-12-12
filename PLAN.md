@@ -43,7 +43,7 @@
 - Hecho cuando: con la misma semilla el resultado es idéntico; no muta la entrada; la correcta se sigue identificando tras barajar.
 - Probar: `npx vitest run src/core/shuffle.test.js`.
 
-### [ ] 6. Nota y aprobado
+### [x] 6. Nota y aprobado
 - Hacer: `grade(aciertos, total)` = `round(aciertos/total*100)`; `isPass(nota)` = `nota >= 70`.
 - Hecho cuando: 6/8 → 75 aprueba, 5/8 → 63 suspende, 0/8 y 8/8 correctos.
 - Probar: `npx vitest run src/core/grading.test.js`.
