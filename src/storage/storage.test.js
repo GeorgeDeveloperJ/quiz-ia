@@ -84,6 +84,65 @@ describe('storage', () => {
     expect(s.load()).toEqual(progress);
   });
 
+  it('goes back to the backend once a later write succeeds', () => {
+    const backend = fakeLocalStorage();
+    const s = createStorage(backend);
+    const realSet = backend.setItem;
+    backend.setItem = () => {
+      throw new Error('QuotaExceededError');
+    };
+    s.save({ ...createInitialProgress(), puntos: 9 });
+    backend.setItem = realSet;
+    const latest = { ...createInitialProgress(), puntos: 20 };
+    s.save(latest);
+    expect(s.load()).toEqual(latest);
+    expect(createStorage(backend).load()).toEqual(latest);
+  });
+
+  it('accepts a valid active exam', () => {
+    const exam = {
+      nivel: 'basico',
+      inicio: 1,
+      deadline: 2,
+      preguntas: [{ id: 'b1', orden: [1, 0, 3, 2] }],
+      respuestas: [null],
+    };
+    const progress = { ...createInitialProgress(), examenActivo: exam };
+    const saved = JSON.stringify({ version: 1, progress });
+    expect(createStorage(fakeLocalStorage({ [STORAGE_KEY]: saved })).load()).toEqual(progress);
+  });
+
+  it('resets when the active exam or other fields are malformed', () => {
+    const good = {
+      nivel: 'basico',
+      inicio: 1,
+      deadline: 2,
+      preguntas: [{ id: 'b1', orden: [0, 1, 2, 3] }],
+      respuestas: [null],
+    };
+    const base = createInitialProgress();
+    const bad = [
+      (() => {
+        const p = { ...base };
+        delete p.examenActivo;
+        return p;
+      })(),
+      { ...base, examenActivo: 'x' },
+      { ...base, examenActivo: {} },
+      { ...base, examenActivo: { ...good, nivel: 'experto' } },
+      { ...base, examenActivo: { ...good, deadline: 'later' } },
+      { ...base, examenActivo: { ...good, preguntas: [{ id: 'b1' }] } },
+      { ...base, examenActivo: { ...good, respuestas: [] } },
+      { ...base, niveles: { ...base.niveles, basico: { desbloqueado: true, mejorNota: 'x' } } },
+      { ...base, records: { contrarreloj: 'x' } },
+    ];
+    for (const progress of bad) {
+      const saved = JSON.stringify({ version: 1, progress });
+      const s = createStorage(fakeLocalStorage({ [STORAGE_KEY]: saved }));
+      expect(s.load(), JSON.stringify(progress)).toEqual(createInitialProgress());
+    }
+  });
+
   it('reset() clears saved data and returns the initial progress', () => {
     const backend = fakeLocalStorage();
     const s = createStorage(backend);
