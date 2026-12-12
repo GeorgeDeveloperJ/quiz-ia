@@ -48,7 +48,7 @@
 - Hecho cuando: 6/8 → 75 aprueba, 5/8 → 63 suspende, 0/8 y 8/8 correctos.
 - Probar: `npx vitest run src/core/grading.test.js`.
 
-### [ ] 7. Progreso: desbloqueo y puntos
+### [x] 7. Progreso: desbloqueo y puntos
 - Hacer: estado de progreso inicial; `isUnlocked(nivel)`; `applyExamResult()` (mejor nota, desbloqueo, suma de la diferencia); `applyPracticeAnswer()` (+10 solo la primera vez por `id`).
 - Hecho cuando: aprobar Básico desbloquea Intermedio; suspender no; un nivel nunca se vuelve a bloquear; repetir examen solo suma mejoras; repetir práctica no suma.
 - Probar: `npx vitest run src/core/progress.test.js`.
