@@ -386,3 +386,80 @@ h1 {
 .hljs-attr {
   color: #e6e9ed;
 }
+
+.screen-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.option-mark {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.is-correct .option-mark {
+  color: var(--ok);
+}
+
+.is-wrong .option-mark {
+  color: var(--bad);
+}
+
+.feedback {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.feedback:focus {
+  outline: none;
+}
+
+.feedback.is-ok {
+  border-left-color: var(--ok);
+}
+
+.feedback.is-bad {
+  border-left-color: var(--bad);
+}
+
+.feedback p {
+  margin: 0 0 0.6rem;
+}
+
+.feedback-title {
+  font-weight: 700;
+}
+
+.is-ok .feedback-title {
+  color: var(--ok);
+}
+
+.is-bad .feedback-title {
+  color: var(--bad);
+}
+
+.feedback-text {
+  color: var(--muted);
+}
+
+.feedback code {
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.summary {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.summary h2 {
+  margin-top: 0;
+}

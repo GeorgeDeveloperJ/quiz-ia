@@ -1,5 +1,6 @@
 import { h, mount } from '../dom.js';
 import { renderHome } from './home.js';
+import { renderPractice } from './practice.js';
 
 // Placeholder screens; each one is replaced by its own module in later steps.
 const placeholder = (title) => (view) => {
@@ -8,7 +9,7 @@ const placeholder = (title) => (view) => {
 
 export const screens = {
   home: renderHome,
-  practice: placeholder('Práctica'),
+  practice: renderPractice,
   exam: placeholder('Examen'),
   result: placeholder('Resultado'),
   games: placeholder('Juegos'),
