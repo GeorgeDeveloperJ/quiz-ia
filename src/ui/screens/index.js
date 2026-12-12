@@ -1,12 +1,13 @@
-import { h } from '../dom.js';
+import { h, mount } from '../dom.js';
+import { renderHome } from './home.js';
 
 // Placeholder screens; each one is replaced by its own module in later steps.
 const placeholder = (title) => (view) => {
-  view.append(h('h1', {}, title), h('p', { class: 'muted' }, 'Próximamente.'));
+  mount(view, h('h1', {}, title), h('p', { class: 'muted' }, 'Próximamente.'));
 };
 
 export const screens = {
-  home: placeholder('Niveles'),
+  home: renderHome,
   practice: placeholder('Práctica'),
   exam: placeholder('Examen'),
   result: placeholder('Resultado'),

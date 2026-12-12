@@ -14,9 +14,14 @@ export function h(tag, props = {}, ...children) {
       el.setAttribute(key, value === true ? '' : String(value));
     }
   }
+  return mount(el, ...children);
+}
+
+/** Appends children to an existing element, skipping null/false like h() does. */
+export function mount(parent, ...children) {
   for (const child of children.flat(Infinity)) {
     if (child == null || child === false) continue;
-    el.append(child instanceof Node ? child : String(child));
+    parent.append(child instanceof Node ? child : String(child));
   }
-  return el;
+  return parent;
 }

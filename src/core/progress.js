@@ -71,3 +71,9 @@ export function applyExamResult(progress, nivel, nota) {
     desbloqueado,
   };
 }
+
+/** 'bloqueado' | 'disponible' | 'aprobado' — what the level map shows. */
+export function levelStatus(progress, nivel) {
+  if (!isUnlocked(progress, nivel)) return 'bloqueado';
+  return isPassed(progress, nivel) ? 'aprobado' : 'disponible';
+}

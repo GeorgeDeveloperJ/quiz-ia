@@ -77,7 +77,7 @@
 - Hecho cuando: las rutas cargan; `#/examen/avanzado` con progreso nuevo redirige al inicio.
 - Probar: `npm run test:e2e` (humo + guarda).
 
-### [ ] 12. Inicio / mapa de niveles
+### [x] 12. Inicio / mapa de niveles
 - Hacer: 3 tarjetas con estado (🔒 / disponible / ✅), mejor nota, puntos totales, "Continuar examen" si hay uno activo.
 - Hecho cuando: refleja el estado guardado al recargar.
 - Probar: E2E con progreso precargado en `localStorage`.
