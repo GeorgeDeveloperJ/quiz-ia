@@ -8,6 +8,8 @@ const CROSS_REFERENCE = [
   /^\s*[A-D]\s*(,|y|e|o|u)\s*[A-D]\s*\.?\s*$/,
   /\bopci[oó]n(es)?\s+[A-D]\b/i,
   /\b(ambas|todas)\s+(son|las\s+opciones)\b/i,
+  /\bninguna\s+(es|son)\s+correctas?\b/i,
+  /\bambas\s+opciones\b/i,
 ];
 
 const isText = (v) => typeof v === 'string' && v.trim() !== '';

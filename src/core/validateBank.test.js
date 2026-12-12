@@ -98,6 +98,8 @@ describe('validateBank', () => {
       'B o C',
       'La opción A es correcta',
       'Ambas son correctas',
+      'Ninguna es correcta',
+      'Ambas opciones funcionan',
     ];
     for (const text of texts) {
       const bank = fullBank();
@@ -108,7 +110,9 @@ describe('validateBank', () => {
 
   it('does not flag code-like options that merely contain single letters', () => {
     const bank = fullBank();
-    bank[0].opciones = ['[1, 2, 3]', 'A', 'undefined y NaN', 'a && b'];
+    bank[0].opciones = ['[1, 2, 3]', 'A', 'undefined y NaN', 'a || b'];
+    expect(validateBank(bank)).toEqual([]);
+    bank[0].opciones = ['TypeError', 'a && b', '"undefined"', 'Ninguno: lanza error'];
     expect(validateBank(bank)).toEqual([]);
   });
 
