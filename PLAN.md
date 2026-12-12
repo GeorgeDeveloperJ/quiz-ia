@@ -58,7 +58,7 @@
 - Hecho cuando: con reloj falso, el tiempo restante se calcula desde `deadline`; al expirar, las no respondidas cuentan como fallo; reanudar una sesión serializada da el mismo estado.
 - Probar: `npx vitest run src/core/exam.test.js`.
 
-### [ ] 9. Almacenamiento
+### [x] 9. Almacenamiento
 - Hacer: `load()`/`save()` bajo `quiz-ia:v1`; datos corruptos o de otra versión → estado inicial; sin `localStorage` → memoria + bandera `storageAvailable=false`; `reset()`.
 - Hecho cuando: tests con `localStorage` simulado cubren los cuatro casos.
 - Probar: `npx vitest run src/storage`.
