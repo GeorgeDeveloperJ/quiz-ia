@@ -3,6 +3,7 @@ import { paths } from '../router.js';
 import { getLevel } from '../../core/levels.js';
 import { shuffleOptions } from '../../core/shuffle.js';
 import { applyPracticeAnswer } from '../../core/progress.js';
+import { isEasterEgg } from '../../core/easterEgg.js';
 import { questionView, optionKeys } from '../components/question.js';
 
 /**
@@ -58,12 +59,27 @@ export function renderPractice(view, ctx, { nivel }) {
     );
   }
 
+  function easterEgg() {
+    return h(
+      'div',
+      { class: 'easter-egg', role: 'status', 'data-testid': 'easter-egg' },
+      h('p', { class: 'easter-egg-title' }, '🐞 ¡Encontraste el huevo de pascua!'),
+      h(
+        'p',
+        {},
+        'Todas las preguntas de Avanzado a la primera. Como diría Giorno Giovanna: «Yo tengo un sueño»… y acabas de cumplirlo.',
+      ),
+      h('pre', { class: 'code' }, h('code', {}, "console.log('MUDA'.repeat(7)); // lo que valieron los bugs contra ti")),
+    );
+  }
+
   function summary() {
     return h(
       'section',
       { class: 'summary', 'data-testid': 'resumen-practica' },
       h('h2', {}, `Acertaste ${aciertos} de ${questions.length}`),
       h('p', { class: 'muted' }, 'Los puntos de práctica solo se ganan la primera vez que aciertas cada pregunta.'),
+      isEasterEgg(nivel, aciertos, questions.length) ? easterEgg() : null,
       h(
         'div',
         { class: 'level-actions' },
