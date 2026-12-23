@@ -4,6 +4,6 @@ import { validateBank } from '../core/validateBank.js';
 
 describe('question bank', () => {
   it('is valid (levels written so far)', () => {
-    expect(validateBank(QUESTIONS, { levels: ['basico'] })).toEqual([]);
+    expect(validateBank(QUESTIONS, { levels: ['basico', 'intermedio'] })).toEqual([]);
   });
 });
